@@ -1,3 +1,7 @@
+---
+name: add-breakpoint
+description: Add a new breakpoint tier to the SCALES token system
+---
 # Skill: add-breakpoint
 
 Add a new breakpoint tier to the SCALES token system. Breakpoints define context-specific dimension, typescale, border, grid, and layout tokens.

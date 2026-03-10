@@ -1,3 +1,7 @@
+---
+name: add-brand
+description: Add a new brand to the SCALES token system
+---
 # Skill: add-brand
 
 Add a new brand to the SCALES token system. A brand consists of three sections: color, font, and shape.

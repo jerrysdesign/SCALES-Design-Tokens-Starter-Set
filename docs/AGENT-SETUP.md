@@ -1,118 +1,118 @@
-# Working with Agents
+# 與 AI 代理 (Agents) 協作
 
-SCALES is designed to work alongside AI agents. This guide explains how to set up an agent-assisted workflow, either with or without Figma or Tokens Studio.
+SCALES 被設計為與 AI 代理一起運作。本指南說明了如何設定代理輔助工作流程，無論您是否有使用 Figma 或是 Tokens Studio。
 
-Agents do not replace Figma or Tokens Studio. Agents work on the JSON level and help you extend, validate, and maintain the token structure and speed up your work.
-
----
-
-## What agents can do with SCALES
-
-- Validate the token file against all conventions (`skills/validate.md`)
-- Add a new brand guided by a structured process (`skills/add-brand.md`)
-- Add a new palette color to an existing brand (`skills/add-color.md`)
-- Add a new breakpoint tier (`skills/add-breakpoint.md`)
-- Answer questions about the architecture and conventions
-- Review the token file for inconsistencies, broken references, or naming issues
+Angets 不會取代 Figma 或 Tokens Studio。Angets 負責在 JSON 層級上運作，並協助您擴充、驗證、維護 Token 結構，並加快您的工作速度。
 
 ---
 
-## Prerequisites
+## 代理能用 SCALES 做些什麼
 
-- An AI agent that can read and write files in your repository
-  - Recommended: [Claude Code](https://claude.ai/code), Cursor, or GitHub Copilot Workspace
-- `tokens/tokens.json` accessible in the repo
-- The agent has access to `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/CONVENTIONS.md`, and the `skills/` folder
-
-No additional tooling or build pipeline is required to get started.
+- 根據所有規範驗證 token 檔案 (`skills/validate.md`)
+- 按照結構化流程新增品牌 (`skills/add-brand.md`)
+- 在現有品牌中新增色板顏色 (`skills/add-color.md`)
+- 新增斷點級距 (`skills/add-breakpoint.md`)
+- 回答有關架構和規範的問題
+- 審查 token 檔案，揪出不一致之處、失效的引用或命名問題
 
 ---
 
-## Recommended workflow
+## 先決條件
 
-### Option A — Agent + Tokens Studio (recommended)
+- 能夠讀取和寫入存儲庫中檔案的 AI Angets
+  - 建議使用：[Claude Code](https://claude.ai/code)、Cursor 或 GitHub Copilot Workspace
+- 可以存取存 repo 中的 `tokens/tokens.json`
+- Anget 能夠讀取 `CLAUDE.md`、`docs/ARCHITECTURE.md`、`docs/CONVENTIONS.md` 和 `skills/` 資料夾
 
-Use Tokens Studio as your Figma-sync layer and agents for structural work on the JSON.
+設定時，完全不需要額外的工具或編譯流程 (build pipeline)。
+
+---
+
+## 推薦工作流程
+
+### 選項 A — 代理 + Tokens Studio (推薦)
+
+使用 Tokens Studio 作為您的 Figma-sync 同步層，並讓代理在 JSON 檔案上進行結構性工作。
 
 ```
 Figma  ←→  Tokens Studio  ←→  tokens/tokens.json  ←→  Agent
 ```
 
-1. Make structural changes (new brand, new color, new breakpoint) via agent using the skills
-2. Run `/validate` to confirm the result is clean
-3. Pull the updated `tokens.json` into Tokens Studio
-4. Sync to Figma
+1. 讓 Anget 依照 skills 的指示，進行結構性變更 (新品牌、新顏色、新斷點）
+2. 執行 `/validate` 以確認結果沒問題
+3. 將更新後的 `tokens.json` 引入到 Tokens Studio
+4. 同步到 Figma
 
-This keeps Tokens Studio as the source of truth for Figma while letting agents handle the heavy lifting on the JSON side.
+這可以保持 Tokens Studio 作為 Figma 的唯一資料來源，同時將繁重的 JSON 檔案處理工作交給 agents 處理完成。
 
-### Option B — Agent only (no Figma)
+### 選項 B — 僅使用代理 (無 Figma)
 
-If you are working in a code-only environment without Figma:
+如果您是在沒有 Figma 的純程式碼環境中工作：
 
-1. Point your agent at `tokens/tokens.json`
-2. Use the skills in `skills/` as task guides
-3. Run `/validate` after every change
-4. Feed the output tokens into your build pipeline (e.g. Style Dictionary)
-
----
-
-## How to give an agent context
-
-Point your agent to these files before starting any task:
-
-```
-CLAUDE.md                  ← start here
-docs/ARCHITECTURE.md       ← tier model and structure
-docs/CONVENTIONS.md        ← naming, types, formatting rules
-skills/[relevant-skill].md ← the task to execute
-```
-
-Most agents (Claude Code, Cursor) will pick up `CLAUDE.md` automatically if it is in the project root.
+1. 讓您的 agent 讀取 `tokens/tokens.json`
+2. 使用 `skills/` 中的 skill 檔案作為任務指引
+3. 在每次更改後執行 `/validate`
+4. 將輸出的 token 引入到您的編譯流程（例如 Style 辭典)
 
 ---
 
-## Running a skill
+## 如何給予代理上下文 (Context)
 
-Skills are step-by-step task guides written in plain markdown. Any agent that can read files can follow them.
+在開始任何任務之前，請將 anget 引導至以下檔案：
 
-Example with Claude Code:
+```
+CLAUDE.md                  ← 從這裡開始
+docs/ARCHITECTURE.md       ← 級距模型與結構
+docs/CONVENTIONS.md        ← 命名、型別與格式規則
+skills/[relevant-skill].md ← 要執行的任務
+```
+
+大多數的 angets (Claude Code, Cursor) 如果發現專案根目錄有 `CLAUDE.md`，就會自動讀取它。
+
+---
+
+## 執行 skill
+
+skill 是以純 Markdown 編寫的逐步任務指引。任何能讀取檔案的 anget 都可以遵循。
+
+在 Claude Code 中的範例：
 ```
 read skills/add-brand.md and follow the steps
 ```
 
-Example with Cursor or Copilot:
+在 Cursor 或 Copilot 中的範例：
 ```
 follow the instructions in skills/add-brand.md
 ```
 
-The agent will ask clarifying questions (brand name, colors, font) before making any changes to `tokens/tokens.json`.
+在對 `tokens/tokens.json` 進行任何更動之前，anget 將會詢問釐清性質的問題 (品牌名稱、顏色、字體等)。
 
 ---
 
-## Validation
+## 驗證 (Validation)
 
-Always run validation after making changes to `tokens/tokens.json`.
+在對 `tokens/tokens.json` 進行變更後，務必執行驗證。
 
 ```
 read skills/validate.md and run all checks against tokens/tokens.json
 ```
 
-The validate skill checks for:
-- Broken token references
-- Compound tokens
-- Missing `$type`
-- Lowercase hex values
-- Sizing tokens without units
-- Description formatting issues
-- Mode parity (dark/light)
-- Brand structure parity
+validate skill 驗證會檢查以下項目：
+- 失效的 Token 引用
+- 組合 Token (Compound tokens)
+- 缺少的 `$type`
+- 小寫十六進位色碼 (hex)
+- 沒有單位的 Sizing token
+- 敘述的格式問題
+- Mode 對等性 (暗/亮色模式平衡)
+- 品牌結構對等性
 
 ---
 
-## Limitations
+## 限制
 
-Agents are guides, not fully autonomous systems. Keep these in mind:
+Agents 是輔助指南，而不是完全自主系統。請記住以下事項：
 
-- **Color palette generation** — agents can fill in a palette structure but generating perceptually balanced color scales is unreliable. Always review generated color values visually before using them.
-- **Tokens Studio sync** — agents write directly to `tokens.json`. After agent changes, always re-sync in Tokens Studio to keep Figma up to date.
-- **No build pipeline included** — SCALES does not ship with Style Dictionary or any transformer config. If you need CSS variables or other outputs, that setup is up to you.
+- **Color palette generation** — agents 可以幫忙色票填色結構，但生成感知上平衡的色階是不可靠的。在使用這些生成的色彩數值前，務必以肉眼審查。
+- **Tokens Studio sync** — 代理會直接寫入 `tokens.json`。在代理進行更改後，一定要在 Tokens Studio 中重新同步以保持 Figma 在最新狀態。
+- **NO build pipeline included** — SCALES 並未附帶 Style Dictionary 或任何轉換器設定檔。如果您需要 CSS 變數或其他輸出，相關設定需由您自行完成。

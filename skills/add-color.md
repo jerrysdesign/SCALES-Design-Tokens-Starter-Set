@@ -1,3 +1,7 @@
+---
+name: add-color
+description: Add a new color to the palette of an existing brand
+---
 # Skill: add-color
 
 Add a new color to the palette of an existing brand.
